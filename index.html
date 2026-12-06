@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrafficPulse — App PWA de Tráfego</title>
+  <title>Esmirna — Portal de Performance</title>
 
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Portal White-Label do Cliente & Gestão de Mídia Paga" />
+  <meta name="description" content="Portal de performance e gestão de tráfego Paga" />
 
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -718,16 +718,39 @@ body.tp-light .bottom-nav,body.tp-light .pwa-bar{background:#f8fafc;color:#0f172
 body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1}
 @media(max-width:460px){.tp-login-card{padding:19px}.tp-session{align-items:flex-start}.tp-session .btn{font-size:11px;padding:7px}.bottom-nav-inner .nav-btn{flex:1 0 57px!important;min-width:57px}}
 </style>
+<style>
+:root{--ep-purple:#a78bfa;--ep-teal:#34d399}
+.ep-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ep-period{display:grid;gap:5px;font-size:12px}.ep-period>span{font-weight:700}
+.ep-demo{color:var(--text-secondary);font-size:10px;letter-spacing:1px;border:1px solid var(--border-light);padding:7px;border-radius:8px}
+.ep-tabs{display:flex;overflow:auto;gap:6px;padding:4px 0 12px;scrollbar-width:thin}
+.ep-tabs button{flex:0 0 auto}.ep-tabs button.active,.ep-period button[aria-pressed="true"]{background:#6d28d9;color:white;border-color:#7c3aed}
+.ep-hero{padding:23px 18px;border:1px solid #513a82;background:linear-gradient(135deg,#231747,#101c2f);border-radius:18px;margin:0 0 14px;color:#f8fafc}
+.ep-hero>span{font-size:10px;color:#c4b5fd;font-weight:700;letter-spacing:1.4px}.ep-hero h2{font-size:clamp(24px,5vw,38px);line-height:1.15;margin:10px 0}.ep-hero p{font-size:13px;color:#cbd5e1}
+.ep-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:8px;margin:12px 0}
+.ep-kpi{min-width:0;padding:12px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;display:grid;gap:4px}
+.ep-kpi>span,.ep-kpi small{font-size:11px;color:var(--text-secondary);overflow-wrap:anywhere}.ep-kpi strong{font-size:clamp(17px,3vw,23px);line-height:1.25;overflow-wrap:anywhere}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;margin:12px 0}.ep-grid .card{margin:0;min-width:0}
+.ep-card h3{font-size:17px;margin:0 0 8px}.ep-card p{margin:8px 0}.ep-muted{font-size:12px;color:var(--text-secondary)}.ep-big{font-size:27px}.ep-bar{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0;font-size:12px}.ep-bar>div{grid-column:1/-1;height:8px;border-radius:6px;overflow:hidden;background:var(--bg-card-alt)}.ep-bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#34d399);border-radius:6px}
+.ep-chart{height:170px;display:flex;gap:5px;align-items:stretch;margin:16px 0}.ep-chart>div{min-width:0;flex:1;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:5px}.ep-chart i{display:block;width:75%;max-width:32px;flex-shrink:1;background:linear-gradient(#a78bfa,#6d28d9);border-radius:4px 4px 0 0;min-height:2px}.ep-chart b,.ep-chart small{font-size:10px;white-space:nowrap}
+.ep-tablewrap{max-width:100%;overflow-x:auto;margin:12px 0}.ep-tablewrap table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:12px}.ep-tablewrap th,.ep-tablewrap td{padding:9px;border-bottom:1px solid var(--border-light)}.ep-tablewrap th{color:var(--text-secondary)}
+.ep-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:10px 0}.ep-tools label{font-size:12px;flex:1 1 110px;display:grid;gap:4px;min-width:0}.ep-pill{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--border-light);border-radius:20px;padding:4px 9px}.ep-pill.good{background:#065f46;color:#d1fae5}.ep-pill.pending{background:#78350f;color:#fef3c7}
+.ep-creative{margin:12px 0;padding:24px 16px;border-radius:12px;min-height:180px;background:linear-gradient(130deg,#075985,#164e63);color:white;display:grid;align-content:center;gap:9px}.ep-creative.market{background:linear-gradient(140deg,#166534,#854d0e)}.ep-creative small{letter-spacing:1.3px;font-size:9px}.ep-creative strong{font-size:24px;line-height:1.1}.ep-creative p{font-size:13px}.ep-creative>span{background:#fff;color:#172554;padding:8px 12px;border-radius:7px;justify-self:start;font-size:11px;font-weight:bold}
+.ep-log{padding:10px 0;border-top:1px solid var(--border-light);overflow-wrap:anywhere}.ep-log small{display:block;color:var(--text-secondary);font-size:11px}.ep-log p{white-space:pre-wrap}.ep-alert{color:var(--accent);font-size:13px}
+.ep-client .ep-gt-only,.ep-client .client-bar,.ep-client #btnRealPush,.ep-client #btnShareReport{display:none!important}
+.ep-gt-only[hidden]{display:none!important}
+@media(max-width:450px){.ep-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-kpi{padding:10px}.ep-kpi strong{font-size:18px}.ep-tabs .btn{font-size:12px}.ep-chart{gap:2px}.ep-chart small{font-size:9px}}
+</style>
 </head>
 <body class="tp-locked">
 
 <section id="tp-login" aria-label="Login de demonstração">
  <div class="tp-login-card">
- <div class="tp-eyebrow">TrafficPulse 2.0 / PWA Lab</div>
- <h1>Bem-vindo ao<br>TrafficPulse.</h1>
- <p class="tp-muted">Gestão de mídia, produtividade e experiências nativas da web em um só aplicativo.</p>
+ <div class="tp-eyebrow">ESMIRNA / PORTAL DE PERFORMANCE</div>
+ <h1>Bem-vindo à<br>Esmirna.</h1>
+ <p class="tp-muted">Gestão de tráfego pago, inteligência de audiência e resultados em um só lugar.</p>
  <form id="tp-login-form">
-  <label class="tp-field">Usuário<input class="tp-input" id="tp-user" autocomplete="username" placeholder="teste1" required></label>
+  <label class="tp-field">Usuário<input class="tp-input" id="tp-user" autocomplete="username" placeholder="gt, cliente1 ou cliente2" required></label>
   <label class="tp-field">Senha<input class="tp-input" id="tp-pass" type="password" autocomplete="off" placeholder="Qualquer senha não vazia" required></label>
   <label class="tp-row" style="font-size:12px;margin:10px 0"><input type="checkbox" id="tp-show-pass"> Mostrar senha</label>
   <button class="btn btn-primary btn-full" type="submit">Entrar no aplicativo</button>
@@ -735,9 +758,9 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
  </form>
  <p class="tp-muted">Escolha um perfil para preencher o usuário:</p>
  <div class="tp-profile-list">
- <button type="button" class="btn btn-secondary" data-user="teste1">teste1 <span>Administrador · 3 contas</span></button>
- <button type="button" class="btn btn-secondary" data-user="teste2">teste2 <span>Gestor · 2 contas</span></button>
- <button type="button" class="btn btn-secondary" data-user="teste3">teste3 <span>Cliente · 1 conta</span></button>
+ <button type="button" class="btn btn-secondary" data-user="gt">GT <span>Esmirna · Gestor de tráfego</span></button>
+ <button type="button" class="btn btn-secondary" data-user="cliente1">cliente1 <span>Aqui Redes</span></button>
+ <button type="button" class="btn btn-secondary" data-user="cliente2">cliente2 <span>Mercadinho</span></button>
  </div>
  <p class="tp-muted">Ambiente demonstrativo. Não utilize uma senha real. A autenticação e o armazenamento são locais; não constituem segurança de produção.</p>
  </div>
@@ -788,11 +811,11 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
       <div class="brand">
         <div class="brand-logo">TP</div>
         <div class="brand-title">
-          <h1>TrafficPulse PWA</h1>
+          <h1>Esmirna</h1>
           <p>Portal White-Label do Cliente & Gestão de Mídia</p>
         </div>
       </div>
-      <button id="btnShareReport" class="btn btn-secondary">
+      <button hidden id="btnShareReport" class="btn btn-secondary">
         📤 Enviar Resumo
       </button>
     </header>
@@ -800,13 +823,13 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
     <div class="client-bar">
       <label for="clientSelector">Conta do Cliente:</label>
       <select id="clientSelector" class="client-select">
-        <option value="odonto">Clínica OdontoPrime (Saúde & Estética)</option>
-        <option value="urbanfit">Loja UrbanFit (E-commerce Moda)</option>
-        <option value="metodo">Instituto Método Pro (Infoproduto)</option>
+        <option value="odonto">Aqui Redes — Redes de proteção</option>
+        <option value="urbanfit">Mercadinho — Varejo alimentar</option>
+        
       </select>
     </div>
 
-    <section id="view-dashboard" class="view active">
+    <section id="view-dashboard" class="view">
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Investimento</div>
@@ -865,7 +888,10 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
       </div>
     </section>
 
-    <section id="view-simulator" class="view">
+    <section class="view" id="view-portal">
+<div class="ep-toolbar"><div class="ep-period"><span>Período de análise</span><div class="tp-row"><button class="btn btn-secondary" data-ep-period="7">7 dias</button><button class="btn btn-secondary" data-ep-period="30">30 dias</button><button class="btn btn-secondary" data-ep-period="90">90 dias</button></div><small class="ep-muted">Base fictícia até 05/12/2026</small></div><span class="ep-demo">AMBIENTE DEMO</span></div>
+<nav class="ep-tabs" aria-label="Portal de resultados"><button class="btn btn-secondary" id="ep-portfolio" data-ep="carteira">Carteira</button><button class="btn btn-secondary" data-ep="resumo">Visão geral</button><button class="btn btn-secondary" data-ep="campanhas">Anúncios</button><button class="btn btn-secondary" data-ep="publico">Público</button><button class="btn btn-secondary" data-ep="relacionamento">Atendimento</button></nav>
+<div id="ep-content" aria-live="polite"></div></section><section id="view-simulator" class="view">
       <div class="card">
         <div class="card-header">
           <div>
@@ -1035,19 +1061,19 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
 
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-target="view-dashboard">
+      <button hidden class="nav-btn" data-target="view-dashboard">
         <span class="nav-icon">📊</span>
         <span>Painel</span>
       </button>
-      <button class="nav-btn" data-target="view-simulator">
+      <button id="ep-entry" class="nav-btn active" data-target="view-portal"><span class="nav-icon">📊</span><span>Resultados</span></button><button class="nav-btn ep-gt-only" data-target="view-simulator">
         <span class="nav-icon">🧮</span>
         <span>Simulador</span>
       </button>
-      <button class="nav-btn" data-target="view-pitch">
+      <button hidden class="nav-btn" data-target="view-pitch">
         <span class="nav-icon">💡</span>
         <span>Estratégia</span>
       </button>
-      <button class="nav-btn" data-target="view-work"><span class="nav-icon">🗂️</span><span>Gestão</span></button><button class="nav-btn" data-target="view-lab"><span class="nav-icon">📱</span><span>Sensores</span></button><button class="nav-btn" data-target="view-tech">
+      <button class="nav-btn ep-gt-only" data-target="view-work"><span class="nav-icon">🗂️</span><span>Gestão</span></button><button class="nav-btn ep-gt-only" data-target="view-lab"><span class="nav-icon">📱</span><span>Sensores</span></button><button class="nav-btn ep-gt-only" data-target="view-tech">
         <span class="nav-icon">⚙️</span>
         <span>Prova PWA</span>
       </button>
@@ -1059,7 +1085,7 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
   <script>
     const CLIENTS = {
       odonto: {
-        name: "Clínica OdontoPrime",
+        name: "Aqui Redes",
         spend: "R$ 4.850",
         spendDelta: "Dentro do teto mensal",
         rev: "R$ 31.400",
@@ -1081,7 +1107,7 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
         proposal: "Escalar verba diária de <strong>R$ 160 para R$ 220</strong> na campanha de Implantes & Lentes + liberar 3 novos vídeos UGC."
       },
       urbanfit: {
-        name: "Loja UrbanFit",
+        name: "Mercadinho",
         spend: "R$ 12.400",
         spendDelta: "94% do orçamento utilizado",
         rev: "R$ 89.280",
@@ -1440,5 +1466,6 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
   </script>
 <script defer src="./workspace.js"></script>
 <script defer src="./device-lab.js"></script>
+<script defer src="./portal.js"></script>
 </body>
 </html>
