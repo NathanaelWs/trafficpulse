@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TrafficPulse — App PWA de Tráfego</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Portal White-Label do Cliente & Gestão de Mídia Paga" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TrafficPulse" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-card-alt: #1e293b;
+      --border: #1f2937;
+      --border-light: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 92px;
+      min-height: 100vh;
+    }
+
+    .install-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      border: 1px solid #10b981;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.18);
+    }
+
+    .install-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .install-banner-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .install-banner-text strong {
+      display: block;
+      font-size: 14px;
+      color: #f8fafc;
+    }
+
+    .install-banner-text span {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .pwa-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .pwa-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .pill.online {
+      background: var(--accent-soft);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .pill.offline {
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .pill.standalone {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .pwa-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #041e18;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .client-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .client-bar label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .client-select {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-delta {
+      font-size: 11px;
+      font-weight: 600;
+      color: #34d399;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 140px;
+      padding-top: 16px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 34px;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      transition: height 0.35s ease;
+    }
+
+    .bar-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .bar-day {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .channel-item {
+      margin-bottom: 12px;
+    }
+
+    .channel-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .channel-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-card-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .approval-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-pending {
+      background: var(--amber-soft);
+      color: #fbbf24;
+    }
+
+    .badge-approved {
+      background: var(--accent-soft);
+      color: #34d399;
+    }
+
+    .approval-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-group {
+      margin-bottom: 14px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .slider-label span:last-child {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .sim-box {
+      background: var(--bg-card-alt);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      border: 1px solid var(--border-light);
+    }
+
+    .sim-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .sim-box strong {
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .pitch-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pitch-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pitch-item h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pitch-item p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .diag-row:last-child {
+      border-bottom: none;
+    }
+
+    .diag-val {
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px;
+    }
+
+    .bottom-nav-inner {
+      max-width: 780px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-icon {
+      font-size: 16px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .modal-card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #34d399;
+    }
+
+    .modal-card ol {
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .modal-card li {
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pwa-bar">
+    <div class="pwa-bar-inner">
+      <div class="status-pills">
+        <span id="netStatusPill" class="pill online">
+          <span class="dot"></span>
+          <span id="netStatusText">Online</span>
+        </span>
+        <span id="swStatusPill" class="pill">
+          <span id="swStatusText">SW: Verificando...</span>
+        </span>
+        <span id="displayModePill" class="pill standalone" style="display:none;">
+          ✓ App Instalado
+        </span>
+      </div>
+
+      <div class="pwa-actions">
+        <button id="btnRealPush" class="btn btn-secondary">
+          🔔 Testar Push
+        </button>
+        <button id="btnInstallTop" class="btn btn-primary" style="display:none;">
+          📲 Instalar App
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="installBanner" class="install-banner">
+      <div class="install-banner-info">
+        <div class="install-banner-icon">TP</div>
+        <div class="install-banner-text">
+          <strong id="installBannerTitle">Instalar TrafficPulse na Tela Inicial</strong>
+          <span id="installBannerSub">Toque no botão ao lado para instalar como aplicativo real e usar offline.</span>
+        </div>
+      </div>
+      <button id="btnInstallBanner" class="btn btn-primary">
+        📲 Instalar App Agora
+      </button>
+    </div>
+
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">TP</div>
+        <div class="brand-title">
+          <h1>TrafficPulse PWA</h1>
+          <p>Portal White-Label do Cliente & Gestão de Mídia</p>
+        </div>
+      </div>
+      <button id="btnShareReport" class="btn btn-secondary">
+        📤 Enviar Resumo
+      </button>
+    </header>
+
+    <div class="client-bar">
+      <label for="clientSelector">Conta do Cliente:</label>
+      <select id="clientSelector" class="client-select">
+        <option value="odonto">Clínica OdontoPrime (Saúde & Estética)</option>
+        <option value="urbanfit">Loja UrbanFit (E-commerce Moda)</option>
+        <option value="metodo">Instituto Método Pro (Infoproduto)</option>
+      </select>
+    </div>
+
+    <section id="view-dashboard" class="view active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Investimento</div>
+          <div id="kpiSpend" class="kpi-value">R$ 4.850</div>
+          <div id="kpiSpendDelta" class="kpi-delta">Dentro do teto mensal</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Faturamento</div>
+          <div id="kpiRev" class="kpi-value">R$ 31.400</div>
+          <div id="kpiRevDelta" class="kpi-delta">+18,4% vs mês anterior</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ROAS Geral</div>
+          <div id="kpiRoas" class="kpi-value">6,47x</div>
+          <div id="kpiRoasDelta" class="kpi-delta">Meta: 4,50x</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiConvLabel" class="kpi-label">Leads / Agend.</div>
+          <div id="kpiConv" class="kpi-value">142</div>
+          <div id="kpiCpa" class="kpi-delta">CPL: R$ 34,15</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Conversões nos Últimos 7 Dias</div>
+            <div class="card-sub">Dados em cache local para acesso instantâneo</div>
+          </div>
+        </div>
+        <div id="weeklyChart" class="chart-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Performance por Canal de Aquisição</div>
+        </div>
+        <div id="channelsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Aprovação Rápida pelo Cliente</div>
+            <div class="card-sub">Salva localmente no aparelho do cliente</div>
+          </div>
+          <span id="approvalBadge" class="badge badge-pending">Aguardando</span>
+        </div>
+        <div class="approval-box">
+          <div id="approvalDesc" style="font-size: 13px;"></div>
+          <div class="approval-actions">
+            <button id="btnApprove" class="btn btn-primary" style="flex:1;">✅ Aprovar Escala</button>
+            <button id="btnResetApproval" class="btn btn-secondary">Restaurar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-simulator" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Simulador de Funil & ROAS</div>
+            <div class="card-sub">Ferramenta comercial para alinhamento de metas</div>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Investimento Mensal em Mídia</span>
+            <span id="lblBudget">R$ 5.000</span>
+          </div>
+          <input type="range" id="rngBudget" min="1000" max="50000" step="500" value="5000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>CPC Médio (Custo por Clique)</span>
+            <span id="lblCpc">R$ 1,80</span>
+          </div>
+          <input type="range" id="rngCpc" min="0.40" max="8.00" step="0.10" value="1.80" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Conversão da Landing Page</span>
+            <span id="lblLpConv">12%</span>
+          </div>
+          <input type="range" id="rngLpConv" min="2" max="40" step="1" value="12" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Taxa de Fechamento Comercial</span>
+            <span id="lblClose">20%</span>
+          </div>
+          <input type="range" id="rngClose" min="5" max="60" step="1" value="20" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Ticket Médio do Cliente</span>
+            <span id="lblTicket">R$ 650</span>
+          </div>
+          <input type="range" id="rngTicket" min="80" max="5000" step="20" value="650" />
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-box">
+            <small>Cliques Estimados</small>
+            <strong id="resClicks">2.778</strong>
+          </div>
+          <div class="sim-box">
+            <small>Leads Gerados (CPL)</small>
+            <strong id="resLeads">333 (R$ 15,00)</strong>
+          </div>
+          <div class="sim-box">
+            <small>Vendas Fechadas</small>
+            <strong id="resSales">67 vendas</strong>
+          </div>
+          <div class="sim-box">
+            <small>Faturamento & ROAS</small>
+            <strong id="resRevenue" style="color:#34d399;">R$ 43.550 (8,71x)</strong>
+          </div>
+        </div>
+
+        <button id="btnShareSim" class="btn btn-primary btn-full">
+          📲 Compartilhar Cenário no WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <section id="view-pitch" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Por que oferecer PWAs na Gestão de Tráfego?</div>
+            <div class="card-sub">Diferenciais para aumentar ticket médio e retenção</div>
+          </div>
+        </div>
+
+        <div class="pitch-item">
+          <h3>1. Portal White-Label na Tela Inicial do Cliente</h3>
+          <p>O cliente instala o app com a marca da sua agência no celular e acompanha ROAS, faturamento e aprova escalas de verba com um toque.</p>
+        </div>
+
+        <div class="pitch-item">
+          <h3>2. Landing Pages Ultra-Rápidas com Cache Local</h3>
+          <p>Menos perda de cliques no 4G e carregamento instantâneo nas visitas recorrentes graças ao Service Worker.</p>
+        </div>
+
+        <div class="pitch-item">
+          <h3>3. Notificações Push Sem Taxas de Lojas</h3>
+          <p>Publicação imediata sem depender de aprovação da Apple App Store ou Google Play.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-tech" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Diagnóstico Técnico PWA</div>
+            <div class="card-sub">Status em tempo real dos requisitos de instalação</div>
+          </div>
+        </div>
+
+        <div class="diag-row">
+          <span>Protocolo Atual</span>
+          <span id="diagProto" class="diag-val">-</span>
+        </div>
+        <div class="diag-row">
+          <span>Web App Manifest</span>
+          <span id="diagManifest" class="diag-val">Verificando...</span>
+        </div>
+        <div class="diag-row">
+          <span>Service Worker (sw.js)</span>
+          <span id="diagSw" class="diag-val">Verificando...</span>
+        </div>
+        <div class="diag-row">
+          <span>Modo de Exibição</span>
+          <span id="diagDisplay" class="diag-val">Navegador</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de instrução manual imediata se o prompt automático ainda não disparou -->
+  <div id="manualModal" class="modal-overlay">
+    <div class="modal-card">
+      <h3>Como concluir a instalação agora</h3>
+      <ol id="manualStepsList"></ol>
+      <button id="btnCloseModal" class="btn btn-primary btn-full">Entendi</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-target="view-dashboard">
+        <span class="nav-icon">📊</span>
+        <span>Painel</span>
+      </button>
+      <button class="nav-btn" data-target="view-simulator">
+        <span class="nav-icon">🧮</span>
+        <span>Simulador</span>
+      </button>
+      <button class="nav-btn" data-target="view-pitch">
+        <span class="nav-icon">💡</span>
+        <span>Estratégia</span>
+      </button>
+      <button class="nav-btn" data-target="view-tech">
+        <span class="nav-icon">⚙️</span>
+        <span>Prova PWA</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CLIENTS = {
+      odonto: {
+        name: "Clínica OdontoPrime",
+        spend: "R$ 4.850",
+        spendDelta: "Dentro do teto mensal",
+        rev: "R$ 31.400",
+        revDelta: "+18,4% vs mês anterior",
+        roas: "6,47x",
+        roasDelta: "Meta: 4,50x",
+        convLabel: "Agendamentos",
+        conv: "142",
+        cpa: "CPL: R$ 34,15",
+        weekly: [
+          { day: "Seg", val: 16 }, { day: "Ter", val: 21 }, { day: "Qua", val: 19 },
+          { day: "Qui", val: 25 }, { day: "Sex", val: 28 }, { day: "Sáb", val: 22 }, { day: "Dom", val: 11 }
+        ],
+        channels: [
+          { name: "Meta Ads (Instagram / WhatsApp)", share: 62, roas: "6,9x", color: "#38bdf8" },
+          { name: "Google Ads (Rede de Pesquisa)", share: 28, roas: "6,1x", color: "#10b981" },
+          { name: "TikTok Ads (Vídeos Curtos)", share: 10, roas: "4,8x", color: "#f59e0b" }
+        ],
+        proposal: "Escalar verba diária de <strong>R$ 160 para R$ 220</strong> na campanha de Implantes & Lentes + liberar 3 novos vídeos UGC."
+      },
+      urbanfit: {
+        name: "Loja UrbanFit",
+        spend: "R$ 12.400",
+        spendDelta: "94% do orçamento utilizado",
+        rev: "R$ 89.280",
+        revDelta: "+27,1% vs mês anterior",
+        roas: "7,20x",
+        roasDelta: "Meta: 5,00x",
+        convLabel: "Pedidos Pagos",
+        conv: "418",
+        cpa: "CPA: R$ 29,66",
+        weekly: [
+          { day: "Seg", val: 48 }, { day: "Ter", val: 54 }, { day: "Qua", val: 61 },
+          { day: "Qui", val: 58 }, { day: "Sex", val: 79 }, { day: "Sáb", val: 66 }, { day: "Dom", val: 52 }
+        ],
+        channels: [
+          { name: "Meta Ads (Catálogo Advantage+)", share: 54, roas: "7,8x", color: "#38bdf8" },
+          { name: "Google Shopping & PMax", share: 34, roas: "6,9x", color: "#10b981" },
+          { name: "TikTok Shop / Spark Ads", share: 12, roas: "5,4x", color: "#f59e0b" }
+        ],
+        proposal: "Ativar campanha relâmpago de <strong>Frete Grátis 48h</strong> com orçamento extra de <strong>R$ 1.500</strong>."
+      },
+      metodo: {
+        name: "Instituto Método Pro",
+        spend: "R$ 8.900",
+        spendDelta: "Captação ativa",
+        rev: "R$ 53.400",
+        revDelta: "+32,0% vs último funil",
+        roas: "6,00x",
+        roasDelta: "Meta: 4,00x",
+        convLabel: "Matrículas",
+        conv: "89",
+        cpa: "CPA: R$ 100,00",
+        weekly: [
+          { day: "Seg", val: 9 }, { day: "Ter", val: 12 }, { day: "Qua", val: 15 },
+          { day: "Qui", val: 14 }, { day: "Sex", val: 18 }, { day: "Sáb", val: 11 }, { day: "Dom", val: 10 }
+        ],
+        channels: [
+          { name: "Meta Ads (Captação & Remarketing)", share: 58, roas: "6,3x", color: "#38bdf8" },
+          { name: "YouTube Ads (In-Stream)", share: 30, roas: "5,7x", color: "#10b981" },
+          { name: "Google Pesquisa Marca", share: 12, roas: "8,1x", color: "#f59e0b" }
+        ],
+        proposal: "Duplicar conjunto vencedor de <strong>Lookalike Compradores 1%</strong> e subir novos criativos."
+      }
+    };
+
+    let currentClientKey = "odonto";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+    }
+
+    function renderClient(key) {
+      currentClientKey = key;
+      const data = CLIENTS[key];
+
+      document.getElementById("kpiSpend").textContent = data.spend;
+      document.getElementById("kpiSpendDelta").textContent = data.spendDelta;
+      document.getElementById("kpiRev").textContent = data.rev;
+      document.getElementById("kpiRevDelta").textContent = data.revDelta;
+      document.getElementById("kpiRoas").textContent = data.roas;
+      document.getElementById("kpiRoasDelta").textContent = data.roasDelta;
+      document.getElementById("kpiConvLabel").textContent = data.convLabel;
+      document.getElementById("kpiConv").textContent = data.conv;
+      document.getElementById("kpiCpa").textContent = data.cpa;
+
+      const chart = document.getElementById("weeklyChart");
+      const maxVal = Math.max(...data.weekly.map(d => d.val));
+      chart.innerHTML = data.weekly.map(item => {
+        const pct = Math.max(15, Math.round((item.val / maxVal) * 100));
+        return `
+          <div class="bar-col">
+            <span class="bar-val">${item.val}</span>
+            <div class="bar-fill" style="height:${pct}%"></div>
+            <span class="bar-day">${item.day}</span>
+          </div>
+        `;
+      }).join("");
+
+      const channelsEl = document.getElementById("channelsContainer");
+      channelsEl.innerHTML = data.channels.map(ch => `
+        <div class="channel-item">
+          <div class="channel-top">
+            <span>${ch.name}</span>
+            <span style="color:${ch.color}">${ch.share}% • ROAS ${ch.roas}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${ch.share}%; background:${ch.color};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("approvalDesc").innerHTML = data.proposal;
+      updateApprovalUI();
+    }
+
+    function updateApprovalUI() {
+      const isApproved = localStorage.getItem("tp_approved_" + currentClientKey) === "true";
+      const badge = document.getElementById("approvalBadge");
+      const btnApprove = document.getElementById("btnApprove");
+
+      if (isApproved) {
+        badge.textContent = "Aprovado pelo Cliente";
+        badge.className = "badge badge-approved";
+        btnApprove.textContent = "✓ Verba Aprovada";
+        btnApprove.disabled = true;
+        btnApprove.style.opacity = "0.7";
+      } else {
+        badge.textContent = "Aguardando";
+        badge.className = "badge badge-pending";
+        btnApprove.textContent = "✅ Aprovar Escala";
+        btnApprove.disabled = false;
+        btnApprove.style.opacity = "1";
+      }
+    }
+
+    document.getElementById("clientSelector").addEventListener("change", (e) => renderClient(e.target.value));
+    document.getElementById("btnApprove").addEventListener("click", () => {
+      localStorage.setItem("tp_approved_" + currentClientKey, "true");
+      updateApprovalUI();
+      showToast("Aprovação salva localmente no aparelho!");
+    });
+    document.getElementById("btnResetApproval").addEventListener("click", () => {
+      localStorage.removeItem("tp_approved_" + currentClientKey);
+      updateApprovalUI();
+      showToast("Status restaurado.");
+    });
+
+    const formatBRL = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const formatBRLDec = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+
+    function updateSimulator() {
+      const budget = Number(document.getElementById("rngBudget").value);
+      const cpc = Number(document.getElementById("rngCpc").value);
+      const lpConv = Number(document.getElementById("rngLpConv").value) / 100;
+      const closeRate = Number(document.getElementById("rngClose").value) / 100;
+      const ticket = Number(document.getElementById("rngTicket").value);
+
+      document.getElementById("lblBudget").textContent = formatBRL(budget);
+      document.getElementById("lblCpc").textContent = formatBRLDec(cpc);
+      document.getElementById("lblLpConv").textContent = Math.round(lpConv * 100) + "%";
+      document.getElementById("lblClose").textContent = Math.round(closeRate * 100) + "%";
+      document.getElementById("lblTicket").textContent = formatBRL(ticket);
+
+      const clicks = Math.round(budget / cpc);
+      const leads = Math.max(1, Math.round(clicks * lpConv));
+      const cpl = budget / leads;
+      const sales = Math.max(1, Math.round(leads * closeRate));
+      const revenue = sales * ticket;
+      const roas = (revenue / budget).toFixed(2).replace(".", ",");
+
+      document.getElementById("resClicks").textContent = clicks.toLocaleString("pt-BR");
+      document.getElementById("resLeads").textContent = `${leads} (${formatBRLDec(cpl)})`;
+      document.getElementById("resSales").textContent = `${sales} vendas`;
+      document.getElementById("resRevenue").textContent = `${formatBRL(revenue)} (${roas}x)`;
+
+      return { budget, leads, cpl, sales, revenue, roas };
+    }
+
+    ["rngBudget", "rngCpc", "rngLpConv", "rngClose", "rngTicket"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateSimulator);
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+      });
+    });
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const installBanner = document.getElementById("installBanner");
+    const btnInstallBanner = document.getElementById("btnInstallBanner");
+    const btnInstallTop = document.getElementById("btnInstallTop");
+
+    const installContext = location.protocol === "https:" || (location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
+    document.getElementById("diagProto").textContent = location.protocol + (installContext ? " — compatível" : " — instalação indisponível");
+    if (!installContext) {
+      document.getElementById("installBannerTitle").textContent = "Instalação exige HTTPS ou localhost";
+      document.getElementById("installBannerSub").textContent = "Este arquivo foi aberto em um endereço não compatível. Publique a pasta completa ou use um servidor local no próprio aparelho.";
+      btnInstallBanner.textContent = "Como resolver";
+      document.getElementById("diagManifest").textContent = "Não verificável neste endereço";
+    } else {
+      fetch("./manifest.json", {cache: "no-cache"}).then(async r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const m = await r.json();
+        if (!m.name || !m.start_url || !m.icons?.length) throw new Error("Manifesto incompleto");
+        document.getElementById("diagManifest").textContent = "Carregado";
+      }).catch(err => { document.getElementById("diagManifest").textContent = "Falha: " + err.message; });
+    }
+
+    if (isStandalone) {
+      installBanner.style.display = "none";
+      document.getElementById("displayModePill").style.display = "inline-flex";
+      document.getElementById("diagDisplay").textContent = "Standalone (App Instalado)";
+    }
+
+    let swRegistration = null;
+    if (installContext && "serviceWorker" in navigator) {
+      (async () => {
+        try {
+          await navigator.serviceWorker.register("./sw.js");
+          swRegistration = await navigator.serviceWorker.ready;
+          document.getElementById("swStatusText").textContent = "SW: Ativo";
+          document.getElementById("swStatusPill").classList.add("online");
+          document.getElementById("diagSw").textContent = "Ativo";
+          updateNetworkStatus();
+        } catch (err) {
+          document.getElementById("swStatusText").textContent = "SW: Inativo";
+          document.getElementById("diagSw").textContent = "Falha: " + err.message;
+        }
+      })();
+    } else {
+      document.getElementById("swStatusText").textContent = "SW: Indisponível";
+      document.getElementById("diagSw").textContent = "Requer HTTPS/localhost e navegador compatível";
+    }
+
+    function updateNetworkStatus() {
+      const pill = document.getElementById("netStatusPill");
+      const text = document.getElementById("netStatusText");
+      if (navigator.onLine) {
+        pill.className = "pill online";
+        text.textContent = "Online";
+      } else {
+        pill.className = "pill offline";
+        text.textContent = swRegistration ? "Offline (SW ativo)" : "Offline";
+      }
+    }
+    window.addEventListener("online", updateNetworkStatus);
+    window.addEventListener("offline", updateNetworkStatus);
+    updateNetworkStatus();
+
+    let deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstallTop.style.display = "inline-flex";
+    });
+
+    function openManualModal() {
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const list = document.getElementById("manualStepsList");
+      if (!installContext) {
+        list.innerHTML = `<li>Não abra o index.html pelo gerenciador de arquivos.</li><li>Publique todos os arquivos juntos em uma hospedagem HTTPS ou sirva a pasta por localhost no próprio aparelho.</li><li>Abra o endereço no Chrome e use a opção de instalar no menu.</li>`;
+      } else if (isIOS) {
+        list.innerHTML = `
+          <li>Toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima) na barra do Safari.</li>
+          <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+          <li>Toque em <strong>Adicionar</strong> no canto superior direito.</li>
+        `;
+      } else {
+        list.innerHTML = `
+          <li>Certifique-se de que abriu este link direto no <strong>Google Chrome</strong> (e não dentro do WhatsApp).</li>
+          <li>Toque no menu de <strong>três pontos (⋮)</strong> no canto superior direito do Chrome.</li>
+          <li>Selecione <strong>Adicionar à tela inicial</strong> e toque em <strong>Instalar</strong>.</li>
+        `;
+      }
+      document.getElementById("manualModal").classList.add("open");
+    }
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      document.getElementById("manualModal").classList.remove("open");
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        const prompt = deferredPrompt;
+        deferredPrompt = null;
+        btnInstallTop.style.display = "none";
+        try {
+          await prompt.prompt();
+          const { outcome } = await prompt.userChoice;
+          if (outcome === "accepted") showToast("Instalação solicitada ao navegador.");
+        } catch (err) { openManualModal(); }
+      } else {
+        openManualModal();
+      }
+    }
+
+    btnInstallBanner.addEventListener("click", triggerInstall);
+    btnInstallTop.addEventListener("click", triggerInstall);
+
+    window.addEventListener("appinstalled", () => {
+      installBanner.style.display = "none";
+      btnInstallTop.style.display = "none";
+      document.getElementById("displayModePill").style.display = "inline-flex";
+      showToast("Aplicativo instalado com sucesso!");
+    });
+
+    document.getElementById("btnRealPush").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("Navegador sem suporte a notificações.");
+        return;
+      }
+      let perm = Notification.permission;
+      if (perm !== "granted") {
+        perm = await Notification.requestPermission();
+      }
+      if (perm !== "granted") {
+        showToast("Permissão de notificação bloqueada.");
+        return;
+      }
+      const client = CLIENTS[currentClientKey];
+      const title = `Novo Lead Qualificado • ${client.name}`;
+      const options = {
+        body: `Nova conversão registrada! ROAS atual da conta: ${client.roas}.`,
+        icon: "./icons/icon-192.png",
+        badge: "./icons/icon-192.png"
+      };
+      if (swRegistration && swRegistration.showNotification) {
+        await swRegistration.showNotification(title, options);
+      } else {
+        new Notification(title, options);
+      }
+      showToast("Notificação enviada para o sistema!");
+    });
+
+    async function nativeShare(text) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Relatório TrafficPulse", text });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      await navigator.clipboard.writeText(text);
+      showToast("Resumo copiado para colar no WhatsApp!");
+    }
+
+    document.getElementById("btnShareReport").addEventListener("click", () => {
+      const c = CLIENTS[currentClientKey];
+      nativeShare(`📊 *Resumo — ${c.name}*
+• Investimento: ${c.spend}
+• Faturamento: ${c.rev}
+• ROAS: ${c.roas}
+• ${c.convLabel}: ${c.conv}`);
+    });
+
+    document.getElementById("btnShareSim").addEventListener("click", () => {
+      const s = updateSimulator();
+      nativeShare(`🧮 *Projeção de Funil & ROAS*
+• Investimento: ${formatBRL(s.budget)}
+• Leads: ${s.leads} (CPL ${formatBRLDec(s.cpl)})
+• Vendas: ${s.sales}
+• Faturamento: ${formatBRL(s.revenue)} (ROAS ${s.roas}x)`);
+    });
+
+    renderClient("odonto");
+    updateSimulator();
+  </script>
+</body>
+</html>
