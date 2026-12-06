@@ -741,6 +741,21 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
 .ep-gt-only[hidden]{display:none!important}
 @media(max-width:450px){.ep-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-kpi{padding:10px}.ep-kpi strong{font-size:18px}.ep-tabs .btn{font-size:12px}.ep-chart{gap:2px}.ep-chart small{font-size:9px}}
 </style>
+<style>
+body.tp-locked>#manualModal.open{visibility:visible}
+#manualModal{z-index:10020}
+#manualModal .modal-card{max-height:90vh;overflow:auto}
+#toast{z-index:10030;white-space:normal;max-width:90vw;text-align:center}
+#ep-install-offer{margin:14px 0;padding:14px;border:1px solid #6d43b8;border-radius:14px;background:linear-gradient(145deg,#30204f,#192139);color:#f8fafc}
+#ep-install-offer .ep-install-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.ep-install-logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#7c3aed;color:white;font-size:23px;font-weight:800;flex-shrink:0}
+#ep-install-offer strong{display:block;font-size:16px}
+#ep-install-offer p{font-size:12px;color:#d3c8ed;margin:4px 0}
+#ep-install-offer .ep-install-benefits{font-size:12px;color:#e2e8f0;margin:9px 0}
+#ep-install-login{background:#7c3aed;color:#fff;border-color:#a78bfa;width:100%;justify-content:center;margin:5px 0}
+#ep-install-later,#ep-install-reopen{display:block;background:none;border:0;color:#c4b5fd;padding:9px 4px;cursor:pointer;text-decoration:underline;text-align:center;width:100%;font-size:12px}
+#ep-install-reopen{margin:8px 0}
+</style>
 </head>
 <body class="tp-locked">
 
@@ -749,7 +764,14 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
  <div class="tp-eyebrow">ESMIRNA / PORTAL DE PERFORMANCE</div>
  <h1>Bem-vindo à<br>Esmirna.</h1>
  <p class="tp-muted">Gestão de tráfego pago, inteligência de audiência e resultados em um só lugar.</p>
- <form id="tp-login-form">
+ <aside id="ep-install-offer" aria-label="Instalar Esmirna">
+<div class="ep-install-head"><div class="ep-install-logo" aria-hidden="true">E</div><div><strong>Instale a Esmirna</strong><p>Seu portal de performance, sempre à mão.</p></div></div>
+<div class="ep-install-benefits">✓ Acesso pela tela inicial<br>✓ Sem precisar da Play Store<br>✓ Consulta offline de informações disponíveis</div>
+<button type="button" class="btn btn-primary" id="ep-install-login">Instalar aplicativo</button>
+<p id="ep-install-hint" aria-live="polite">Toque para instalar ou receber instruções para seu navegador.</p>
+<button type="button" id="ep-install-later">Continuar pelo navegador</button>
+</aside><button type="button" id="ep-install-reopen" hidden>Instalar Esmirna</button>
+<form id="tp-login-form">
   <label class="tp-field">Usuário<input class="tp-input" id="tp-user" autocomplete="username" placeholder="gt, cliente1 ou cliente2" required></label>
   <label class="tp-field">Senha<input class="tp-input" id="tp-pass" type="password" autocomplete="off" placeholder="Qualquer senha não vazia" required></label>
   <label class="tp-row" style="font-size:12px;margin:10px 0"><input type="checkbox" id="tp-show-pass"> Mostrar senha</label>
@@ -1345,15 +1367,31 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
     updateNetworkStatus();
 
     let deferredPrompt = null;
+    let epInstalled = isStandalone;
+    const epOffer = document.getElementById("ep-install-offer"), epReopen = document.getElementById("ep-install-reopen"), epHint = document.getElementById("ep-install-hint");
+    let epOfferDismissed = false;
+    try { epOfferDismissed = sessionStorage.getItem("ep.install.later") === "1"; } catch (_) {}
+    function syncInstallOffer() {
+      epOffer.hidden = epInstalled || epOfferDismissed;
+      epReopen.hidden = epInstalled || !epOfferDismissed;
+      if (epInstalled) { installBanner.style.display = "none"; btnInstallTop.style.display = "none"; }
+      else if (deferredPrompt) { epHint.textContent = "Pronto! Toque para confirmar a instalação no navegador."; btnInstallTop.style.display = "inline-flex"; }
+      else { epHint.textContent = "Toque para instalar ou receber instruções para seu navegador."; }
+    }
+    document.getElementById("ep-install-later").addEventListener("click", () => { epOfferDismissed = true; try { sessionStorage.setItem("ep.install.later", "1"); } catch (_) {} syncInstallOffer(); });
+    epReopen.addEventListener("click", () => { epOfferDismissed = false; try { sessionStorage.removeItem("ep.install.later"); } catch (_) {} syncInstallOffer(); });
+    document.getElementById("ep-install-login").addEventListener("click", triggerInstall);
+    syncInstallOffer();
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      btnInstallTop.style.display = "inline-flex";
+      syncInstallOffer();
     });
 
     function openManualModal() {
-      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /android/i.test(navigator.userAgent);
       const list = document.getElementById("manualStepsList");
       if (!installContext) {
         list.innerHTML = `<li>Não abra o index.html pelo gerenciador de arquivos.</li><li>Publique todos os arquivos juntos em uma hospedagem HTTPS ou sirva a pasta por localhost no próprio aparelho.</li><li>Abra o endereço no Chrome e use a opção de instalar no menu.</li>`;
@@ -1363,12 +1401,14 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
           <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>
           <li>Toque em <strong>Adicionar</strong> no canto superior direito.</li>
         `;
-      } else {
+      } else if (isAndroid) {
         list.innerHTML = `
-          <li>Certifique-se de que abriu este link direto no <strong>Google Chrome</strong> (e não dentro do WhatsApp).</li>
+          <li>Abra este link diretamente no <strong>Google Chrome</strong> (e não dentro do WhatsApp). Se necessário, use a opção Abrir no navegador.</li>
           <li>Toque no menu de <strong>três pontos (⋮)</strong> no canto superior direito do Chrome.</li>
           <li>Selecione <strong>Adicionar à tela inicial</strong> e toque em <strong>Instalar</strong>.</li>
         `;
+      } else {
+        list.innerHTML = `<li>Abra o site no Chrome ou Edge.</li><li>Procure o ícone de instalação na barra de endereço ou a opção Instalar aplicativo no menu do navegador.</li><li>Confirme a instalação. Se não estiver disponível, continue usando o site normalmente.</li>`;
       }
       document.getElementById("manualModal").classList.add("open");
     }
@@ -1378,6 +1418,7 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
     });
 
     async function triggerInstall() {
+      if (epInstalled) return;
       if (deferredPrompt) {
         const prompt = deferredPrompt;
         deferredPrompt = null;
@@ -1386,6 +1427,8 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
           await prompt.prompt();
           const { outcome } = await prompt.userChoice;
           if (outcome === "accepted") showToast("Instalação solicitada ao navegador.");
+          else { epOfferDismissed = true; try { sessionStorage.setItem("ep.install.later", "1"); } catch (_) {} }
+          syncInstallOffer();
         } catch (err) { openManualModal(); }
       } else {
         openManualModal();
@@ -1396,6 +1439,8 @@ body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5
     btnInstallTop.addEventListener("click", triggerInstall);
 
     window.addEventListener("appinstalled", () => {
+      epInstalled = true; deferredPrompt = null; syncInstallOffer();
+      document.getElementById("manualModal").classList.remove("open");
       installBanner.style.display = "none";
       btnInstallTop.style.display = "none";
       document.getElementById("displayModePill").style.display = "inline-flex";
