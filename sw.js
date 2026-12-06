@@ -1,6 +1,6 @@
-const CACHE_NAME = 'trafficpulse-pwa-v5';
+const CACHE_NAME = 'trafficpulse-pwa-v6';
 const PREFIX = 'trafficpulse-pwa-';
-const FILES = ['./workspace.js','./device-lab.js','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
+const FILES = ['./portal.js','./workspace.js','./device-lab.js','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
 const HOME = new URL('./index.html', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
