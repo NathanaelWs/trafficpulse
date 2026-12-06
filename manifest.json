@@ -1,7 +1,7 @@
 {
-  "name": "TrafficPulse — Portal do Cliente & Tráfego",
-  "short_name": "TrafficPulse",
-  "description": "Aplicativo PWA instalável para gestores de tráfego pago demonstrarem resultados, aprovações e simulador de ROAS.",
+  "name": "Esmirna — Portal de Performance",
+  "short_name": "Esmirna",
+  "description": "Portal demonstrativo de gestão de tráfego e inteligência de audiência da Esmirna.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
