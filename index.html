@@ -903,21 +903,29 @@ body.ep-client .es-client{display:grid}
 @media(max-width:370px){.es-top-actions{gap:4px}.es-icon-btn{width:37px;height:39px}.es-brand>svg{width:34px;height:34px}.es-brand strong{font-size:20px}.es-brand small{font-size:9px}.ep-kpi{padding:11px 9px}.es-nav-item{font-size:9px}.tp-login-card{padding:17px}.container{padding-left:12px;padding-right:12px}.es-top{margin:0 -12px;padding-left:12px;padding-right:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="es-compact-install">
+.es-login-brand{margin-bottom:18px}
+.es-login-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#ep-install-offer{display:flex;align-items:center;gap:6px;position:relative;margin:0 0 18px;padding:5px 6px 5px 9px;min-height:42px;background:var(--bg-card-alt);border:1px solid var(--border-light);border-radius:10px;box-shadow:none;color:var(--text-secondary)}
+.es-install-copy{display:flex;align-items:center;gap:7px;min-width:0;flex:1;font-size:11px;font-weight:550;line-height:1.25}
+.es-install-copy .es-icon{width:16px;height:16px;color:var(--accent)}
+#ep-install-login.es-install-link{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:36px;flex:0 0 auto;margin:0;padding:6px 9px;border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:750;border-radius:8px;cursor:pointer}
+#ep-install-login.es-install-link:hover{background:var(--accent-soft)}
+#ep-install-later{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;padding:0;margin:0;border:0;border-radius:8px;color:var(--text-muted);background:transparent;cursor:pointer}
+#ep-install-later .es-icon{width:16px;height:16px}
+#ep-install-reopen{display:grid;place-items:center;width:42px;height:42px;margin:0;padding:0;background:var(--bg-card);color:var(--accent);border:1px solid var(--border);border-radius:13px;cursor:pointer;text-decoration:none}
+.es-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:370px){.es-login-actions{gap:4px}#ep-install-reopen{width:37px;height:39px}.es-install-copy{font-size:10px;gap:5px}#ep-install-login.es-install-link{padding:6px}#ep-install-later{width:30px;flex-basis:30px}}
+</style>
 </head>
 <body class="tp-locked">
 
 <section id="tp-login" aria-label="Login de demonstração">
  <div class="tp-login-card">
- <div class="es-login-brand"><div class="es-brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#7953e8"/><path d="M10 28V12h20M10 20h14M10 28h20" stroke="white" stroke-width="3.4" stroke-linecap="round"/><circle cx="30" cy="20" r="2.2" fill="#c7b8ff"/></svg><div><strong>esmirna<span>.</span></strong><small>Portal de performance</small></div></div><button type="button" id="es-login-theme" class="es-icon-btn es-theme" aria-label="Alternar tema" title="Alternar tema"><svg class="es-icon es-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><svg class="es-icon es-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div><div class="tp-eyebrow">SEU NEGÓCIO, MAIS CLARO.</div>
+ <div class="es-login-brand"><div class="es-brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#7953e8"/><path d="M10 28V12h20M10 20h14M10 28h20" stroke="white" stroke-width="3.4" stroke-linecap="round"/><circle cx="30" cy="20" r="2.2" fill="#c7b8ff"/></svg><div><strong>esmirna<span>.</span></strong><small>Portal de performance</small></div></div><div class="es-login-actions"><button type="button" id="ep-install-reopen" class="es-icon-btn" aria-label="Instalar Esmirna" title="Instalar Esmirna" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button><button type="button" id="es-login-theme" class="es-icon-btn es-theme" aria-label="Alternar tema" title="Alternar tema"><svg class="es-icon es-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><svg class="es-icon es-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></div></div><aside id="ep-install-offer" aria-label="Instalar Esmirna"><div class="es-install-copy"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Tenha a Esmirna no celular</span></div><button type="button" id="ep-install-login" class="es-install-link">Instalar</button><button type="button" id="ep-install-later" aria-label="Dispensar lembrete" title="Dispensar lembrete"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p id="ep-install-hint" class="es-visually-hidden" aria-live="polite">Toque para instalar ou receber instruções para seu navegador.</p></aside><div class="tp-eyebrow">SEU NEGÓCIO, MAIS CLARO.</div>
  <h1>Bem-vindo de volta.</h1>
  <p class="tp-muted">Gestão de tráfego pago, inteligência de audiência e resultados em um só lugar.</p>
- <aside id="ep-install-offer" aria-label="Instalar Esmirna">
-<div class="ep-install-head"><div class="ep-install-logo" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#7953e8"/><path d="M10 28V12h20M10 20h14M10 28h20" stroke="white" stroke-width="3.4" stroke-linecap="round"/><circle cx="30" cy="20" r="2.2" fill="#c7b8ff"/></svg></div><div><strong>Instale a Esmirna</strong><p>Seu portal de performance, sempre à mão.</p></div></div>
-<div class="ep-install-benefits">Acesso rápido · Uso offline · Sem Play Store</div>
-<button type="button" class="btn btn-primary" id="ep-install-login"><svg class="es-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Instalar aplicativo</button>
-<p id="ep-install-hint" aria-live="polite">Toque para instalar ou receber instruções para seu navegador.</p>
-<button type="button" id="ep-install-later">Continuar pelo navegador</button>
-</aside><button type="button" id="ep-install-reopen" hidden>Instalar Esmirna</button>
+ 
 <form id="tp-login-form">
   <label class="tp-field">Usuário<input class="tp-input" id="tp-user" autocomplete="username" placeholder="gt, cliente1 ou cliente2" required></label>
   <label class="tp-field">Senha<span class="es-pass"><input class="tp-input" id="tp-pass" type="password" autocomplete="off" placeholder="Digite sua senha" required><span class="es-pass-toggle"><input type="checkbox" id="tp-show-pass" aria-label="Mostrar senha"><svg class="es-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span></span></label>
@@ -1519,7 +1527,7 @@ body.ep-client .es-client{display:grid}
       else { epHint.textContent = "Toque para instalar ou receber instruções para seu navegador."; }
     }
     document.getElementById("ep-install-later").addEventListener("click", () => { epOfferDismissed = true; try { sessionStorage.setItem("ep.install.later", "1"); } catch (_) {} syncInstallOffer(); });
-    epReopen.addEventListener("click", () => { epOfferDismissed = false; try { sessionStorage.removeItem("ep.install.later"); } catch (_) {} syncInstallOffer(); });
+    epReopen.addEventListener("click", triggerInstall);
     document.getElementById("ep-install-login").addEventListener("click", triggerInstall);
     syncInstallOffer();
 
