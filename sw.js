@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trafficpulse-pwa-v7';
+const CACHE_NAME = 'trafficpulse-pwa-v8';
 const PREFIX = 'trafficpulse-pwa-';
 const FILES = ['./portal.js','./workspace.js','./device-lab.js','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
 const HOME = new URL('./index.html', self.registration.scope).href;
