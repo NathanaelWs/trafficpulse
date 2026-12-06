@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrafficPulse — App PWA de Tráfego</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -667,8 +667,82 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
+<style>
+/* TrafficPulse 2.0 */
+[hidden]{display:none!important}
+body.tp-locked{overflow:hidden}
+body.tp-locked> :not(#tp-login):not(script):not(style):not(#toast){visibility:hidden}
+#tp-login{position:fixed;inset:0;z-index:10000;overflow:auto;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top right,#164e63 0,transparent 45%),radial-gradient(ellipse at bottom left,#064e3b 0,transparent 42%),#0b1120;color:#f8fafc}
+.tp-login-card{width:min(100%,440px);border:1px solid #334155;background:#111827f5;border-radius:24px;padding:24px;box-shadow:0 24px 80px #0006}
+.tp-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#34d399;font-weight:700}
+.tp-login-card h1{font-size:32px;line-height:1.15;margin:12px 0}
+.tp-muted{color:var(--text-secondary);font-size:13px}
+.tp-login-card .tp-muted{color:#a5b4c7}
+.tp-field{display:grid;gap:5px;margin:10px 0;font-size:13px}
+.tp-input{min-width:0;width:100%;padding:12px;border:1px solid var(--border-light);border-radius:10px;background:var(--bg-card-alt);color:var(--text-primary);font:inherit}
+#tp-login .tp-input{background:#1e293b;color:#f8fafc;border-color:#475569}
+.tp-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.tp-row>*{min-width:0}
+.tp-profile-list{display:grid;gap:6px;margin:14px 0}
+.tp-profile-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%}
+.tp-session{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--border-light);background:var(--bg-card);border-radius:14px}
+.tp-session-name{font-size:14px;font-weight:700}
+.tp-session small{display:block;color:var(--text-secondary)}
+.tp-section-head{margin:12px 0 18px}
+.tp-section-head h2{font-size:25px;line-height:1.2;margin:6px 0}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tp-grid .card{margin:0;min-width:0}
+.tp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tp-kpis>div{padding:12px 8px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px}
+.tp-kpis strong{font-size:24px;display:block;color:var(--accent)}
+.tp-kpis span{font-size:11px;color:var(--text-secondary)}
+.tp-record{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid var(--border-light);overflow-wrap:anywhere}
+.tp-record strong{display:block;font-size:14px}
+.tp-record small{color:var(--text-secondary);font-size:12px;white-space:pre-wrap}
+.tp-output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:10px;background:var(--bg-card-alt);border-radius:9px;margin:10px 0;min-height:38px;color:var(--text-primary)}
+.tp-card-label{font-size:11px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.tp-grid h3{font-size:17px;margin:0 0 6px}
+.tp-grid p{margin:5px 0 10px}
+.tp-grid .btn{font-size:12px;white-space:normal}
+.tp-media{width:100%;max-height:270px;object-fit:contain;background:#020617;border-radius:10px;margin:8px 0}
+.tp-support{display:grid;gap:5px;max-height:340px;overflow:auto}
+.tp-support>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border-light);font-size:12px}
+.tp-good{color:#22c55e}.tp-unavailable{color:var(--text-secondary)}
+.tp-motion-meter{height:8px;background:var(--bg-card-alt);border-radius:6px;overflow:hidden;margin:8px 0}
+.tp-motion-meter>div{height:100%;background:var(--accent);width:0;transition:width .1s}
+.tp-note{padding:12px;border:1px dashed var(--border-light);border-radius:12px;color:var(--text-secondary);font-size:12px;margin-bottom:12px}
+.bottom-nav-inner{overflow-x:auto;justify-content:space-between!important;gap:3px;scrollbar-width:thin}
+.bottom-nav-inner .nav-btn{flex:1 0 62px!important;min-width:62px;font-size:10px}
+body.tp-light{--bg-main:#f1f5f9;--bg-card:#ffffff;--bg-card-alt:#e2e8f0;--border:#cbd5e1;--border-light:#cbd5e1;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#64748b;--accent:#047857}
+body.tp-light .bottom-nav,body.tp-light .pwa-bar{background:#f8fafc;color:#0f172a}
+body.tp-light .btn-secondary{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1}
+@media(max-width:460px){.tp-login-card{padding:19px}.tp-session{align-items:flex-start}.tp-session .btn{font-size:11px;padding:7px}.bottom-nav-inner .nav-btn{flex:1 0 57px!important;min-width:57px}}
+</style>
 </head>
-<body>
+<body class="tp-locked">
+
+<section id="tp-login" aria-label="Login de demonstração">
+ <div class="tp-login-card">
+ <div class="tp-eyebrow">TrafficPulse 2.0 / PWA Lab</div>
+ <h1>Bem-vindo ao<br>TrafficPulse.</h1>
+ <p class="tp-muted">Gestão de mídia, produtividade e experiências nativas da web em um só aplicativo.</p>
+ <form id="tp-login-form">
+  <label class="tp-field">Usuário<input class="tp-input" id="tp-user" autocomplete="username" placeholder="teste1" required></label>
+  <label class="tp-field">Senha<input class="tp-input" id="tp-pass" type="password" autocomplete="off" placeholder="Qualquer senha não vazia" required></label>
+  <label class="tp-row" style="font-size:12px;margin:10px 0"><input type="checkbox" id="tp-show-pass"> Mostrar senha</label>
+  <button class="btn btn-primary btn-full" type="submit">Entrar no aplicativo</button>
+  <p id="tp-login-error" role="alert" style="color:#fca5a5;font-size:13px;margin-top:8px"></p>
+ </form>
+ <p class="tp-muted">Escolha um perfil para preencher o usuário:</p>
+ <div class="tp-profile-list">
+ <button type="button" class="btn btn-secondary" data-user="teste1">teste1 <span>Administrador · 3 contas</span></button>
+ <button type="button" class="btn btn-secondary" data-user="teste2">teste2 <span>Gestor · 2 contas</span></button>
+ <button type="button" class="btn btn-secondary" data-user="teste3">teste3 <span>Cliente · 1 conta</span></button>
+ </div>
+ <p class="tp-muted">Ambiente demonstrativo. Não utilize uma senha real. A autenticação e o armazenamento são locais; não constituem segurança de produção.</p>
+ </div>
+</section>
+
 
   <div class="pwa-bar">
     <div class="pwa-bar-inner">
@@ -687,7 +761,7 @@
 
       <div class="pwa-actions">
         <button id="btnRealPush" class="btn btn-secondary">
-          🔔 Testar Push
+          🔔 Notificação local
         </button>
         <button id="btnInstallTop" class="btn btn-primary" style="display:none;">
           📲 Instalar App
@@ -696,7 +770,7 @@
     </div>
   </div>
 
-  <main class="container">
+  <main class="container"><div class="tp-session"><div><div class="tp-session-name" id="tp-who">Perfil de demonstração</div><small id="tp-role"></small></div><div class="tp-row"><button class="btn btn-secondary" id="tp-theme" type="button">Tema</button><button class="btn btn-secondary" id="tp-logout" type="button">Sair</button></div></div>
     <div id="installBanner" class="install-banner">
       <div class="install-banner-info">
         <div class="install-banner-icon">TP</div>
@@ -918,6 +992,36 @@
         </div>
       </div>
     </section>
+
+<section class="view" id="view-work">
+ <div class="tp-section-head"><div class="tp-eyebrow">Workspace</div><h2>Central de operações</h2><p class="tp-muted">Organize seu trabalho por perfil. Dados fictícios e registros locais, disponíveis offline.</p></div>
+ <div class="tp-kpis"><div><strong id="tp-lead-count">0</strong><span>Leads</span></div><div><strong id="tp-task-count">0</strong><span>Tarefas abertas</span></div><div><strong id="tp-note-count">0</strong><span>Notas</span></div></div>
+ <div class="tp-grid">
+  <div class="card"><div class="tp-card-label">01 / CRM</div><h3>Pipeline comercial</h3><p class="tp-muted">Cadastre leads e avance pelas etapas.</p>
+   <form id="tp-lead-form"><label class="tp-field">Nome / empresa<input class="tp-input" id="tp-lead-name" maxlength="90" required placeholder="Ex.: Empresa Demo"></label><label class="tp-field">Canal<select class="tp-input" id="tp-lead-channel"><option>Meta Ads</option><option>Google Ads</option><option>WhatsApp</option><option>Orgânico</option><option>Indicação</option></select></label><button class="btn btn-primary btn-full">Adicionar lead</button></form>
+   <label class="tp-field">Buscar lead<input class="tp-input" id="tp-lead-search" placeholder="Filtrar por nome ou canal"></label><div id="tp-leads"></div>
+  </div>
+  <div class="card"><div class="tp-card-label">02 / Produtividade</div><h3>Tarefas e checklist</h3><form id="tp-task-form"><label class="tp-field">Tarefa<input class="tp-input" id="tp-task-name" maxlength="150" required placeholder="Revisar criativos"></label><label class="tp-field">Prazo (opcional)<input class="tp-input" id="tp-task-date" type="date"></label><button class="btn btn-primary btn-full">Criar tarefa</button></form><div id="tp-tasks"></div></div>
+  <div class="card"><div class="tp-card-label">03 / Anotações</div><h3>Bloco de notas</h3><form id="tp-note-form"><label class="tp-field">Nota<textarea class="tp-input" id="tp-note-text" rows="4" maxlength="1200" required placeholder="Ideias, reuniões, próximos passos..."></textarea></label><button class="btn btn-primary btn-full">Salvar nota</button></form><div id="tp-notes"></div></div>
+  <div class="card"><div class="tp-card-label">04 / Dados</div><h3>Exportação e histórico</h3><p class="tp-muted">Baixe seus registros ou restaure um backup do mesmo perfil. Nenhum dado é enviado a um servidor.</p><div class="tp-row"><button id="tp-export" class="btn btn-primary">Backup JSON</button><button id="tp-csv" class="btn btn-secondary">Leads CSV</button></div><label class="tp-field">Importar backup JSON<input id="tp-import" class="tp-input" type="file" accept=".json,application/json"></label><button id="tp-reset" class="btn btn-secondary">Reiniciar dados deste perfil</button><div id="tp-history" class="tp-output">Sem eventos.</div></div>
+ </div>
+</section>
+<section class="view" id="view-lab">
+ <div class="tp-section-head"><div class="tp-eyebrow">Device Lab / Web APIs</div><h2>Laboratório do dispositivo</h2><p class="tp-muted">Experimente recursos reais do aparelho. Cada teste solicita autorização quando necessário.</p></div>
+ <div class="tp-note">HTTPS e compatibilidade do navegador são indispensáveis para vários recursos. Fotos, áudio, localização e dados dos sensores ficam nesta sessão, a menos que você escolha compartilhar ou baixar. Saia desta área para interromper sensores e mídia.</div>
+ <div class="tp-grid">
+ <div class="card"><div class="tp-card-label">GPS</div><h3>Localização e check-in</h3><p class="tp-muted">Coordenadas, precisão, altitude, velocidade e mapa.</p><div class="tp-row"><button class="btn btn-primary" id="tp-gps">Obter localização</button><button class="btn btn-secondary" id="tp-watch">Acompanhar</button><button class="btn btn-secondary" id="tp-gps-stop">Parar</button></div><div class="tp-output" id="tp-gps-out">Nenhuma leitura.</div><a class="btn btn-secondary" id="tp-map" target="_blank" rel="noopener noreferrer" hidden>Ver no mapa externo</a></div>
+ <div class="card"><div class="tp-card-label">Movimento</div><h3>Acelerômetro e giroscópio</h3><p class="tp-muted">Aceleração, rotação e orientação. Incline ou mova o telefone.</p><div class="tp-row"><button class="btn btn-primary" id="tp-motion">Iniciar sensores</button><button class="btn btn-secondary" id="tp-motion-stop">Parar</button></div><div class="tp-motion-meter"><div id="tp-motion-meter"></div></div><div class="tp-output" id="tp-motion-out">Aguardando início.</div><div class="tp-output" id="tp-orient-out">Orientação: —</div></div>
+ <div class="card"><div class="tp-card-label">Mídia</div><h3>Câmera, foto e QR Code</h3><label class="tp-field">Câmera<select id="tp-facing" class="tp-input"><option value="environment">Traseira</option><option value="user">Frontal</option></select></label><div class="tp-row"><button class="btn btn-primary" id="tp-camera">Abrir câmera</button><button class="btn btn-secondary" id="tp-photo">Fotografar</button><button class="btn btn-secondary" id="tp-qr">Ler QR</button><button class="btn btn-secondary" id="tp-camera-stop">Fechar</button></div><video id="tp-video" class="tp-media" autoplay playsinline muted hidden></video><img id="tp-picture" class="tp-media" alt="Foto capturada" hidden><button id="tp-photo-save" class="btn btn-secondary" hidden>Baixar foto</button><div class="tp-output" id="tp-camera-out">Câmera desligada.</div></div>
+ <div class="card"><div class="tp-card-label">Áudio</div><h3>Microfone e gravação</h3><div class="tp-row"><button id="tp-audio" class="btn btn-primary">Gravar áudio</button><button id="tp-audio-stop" class="btn btn-secondary">Parar</button><button id="tp-audio-save" class="btn btn-secondary" hidden>Baixar áudio</button></div><audio controls id="tp-audio-player" class="tp-media" hidden></audio><div id="tp-audio-out" class="tp-output">Gravação desligada. Limite de 60 segundos por teste.</div></div>
+ <div class="card"><div class="tp-card-label">Acessibilidade</div><h3>Voz e leitura de texto</h3><label class="tp-field">Texto para leitura<textarea class="tp-input" id="tp-voice-text" rows="3">Olá! Este é o TrafficPulse, sua central de gestão e tecnologia.</textarea></label><div class="tp-row"><button class="btn btn-primary" id="tp-speak">Ler em voz alta</button><button class="btn btn-secondary" id="tp-speak-stop">Silenciar</button><button class="btn btn-secondary" id="tp-dictate">Ditar texto</button><button class="btn btn-secondary" id="tp-dictate-stop">Parar ditado</button></div><div id="tp-voice-out" class="tp-output">Ditado pode usar o serviço de voz do navegador.</div></div>
+ <div class="card"><div class="tp-card-label">Sistema</div><h3>Tela, vibração e energia</h3><div class="tp-row"><button class="btn btn-secondary" id="tp-vibrate">Vibrar</button><button class="btn btn-secondary" id="tp-fullscreen">Tela cheia</button><button class="btn btn-secondary" id="tp-wake">Manter tela ligada</button><button class="btn btn-secondary" id="tp-wake-stop">Liberar tela</button><button class="btn btn-primary" id="tp-info">Ler dispositivo</button></div><div id="tp-system-out" class="tp-output">Toque em Ler dispositivo.</div></div>
+ <div class="card"><div class="tp-card-label">Integrações</div><h3>Compartilhar e contatos</h3><label class="tp-field">Texto para compartilhar<input id="tp-share-text" class="tp-input" value="Conheça o TrafficPulse!"></label><div class="tp-row"><button class="btn btn-primary" id="tp-share">Compartilhar</button><button class="btn btn-secondary" id="tp-copy">Copiar</button><button class="btn btn-secondary" id="tp-paste">Colar</button><button class="btn btn-secondary" id="tp-contact">Selecionar contato</button></div><div class="tp-output" id="tp-share-out">Nenhum contato selecionado.</div></div>
+ <div class="card"><div class="tp-card-label">Conectividade</div><h3>Bluetooth, NFC e USB</h3><p class="tp-muted">Testes de seleção ou leitura. Nenhuma conexão Bluetooth, escrita de tag ou operação USB é realizada.</p><div class="tp-row"><button class="btn btn-secondary" id="tp-bluetooth">Selecionar Bluetooth</button><button class="btn btn-secondary" id="tp-nfc">Ler tag NFC</button><button class="btn btn-secondary" id="tp-nfc-stop">Parar NFC</button><button class="btn btn-secondary" id="tp-usb">USB autorizados</button></div><div id="tp-connect-out" class="tp-output">Nenhum teste iniciado.</div></div>
+ <div class="card"><div class="tp-card-label">Sensores adicionais</div><h3>Luz e campo magnético</h3><p class="tp-muted">Generic Sensor API, quando disponível. O campo magnético não equivale a uma bússola calibrada.</p><div class="tp-row"><button class="btn btn-secondary" id="tp-light">Sensor de luz</button><button class="btn btn-secondary" id="tp-mag">Magnetômetro</button><button class="btn btn-secondary" id="tp-extra-stop">Parar sensores</button></div><div class="tp-output" id="tp-extra-out">Aguardando teste.</div></div>
+ <div class="card"><div class="tp-card-label">Diagnóstico</div><h3>Mapa de compatibilidade</h3><p class="tp-muted">API detectada não garante permissão, hardware disponível ou funcionamento. Teste cada recurso acima.</p><button id="tp-scan" class="btn btn-primary">Atualizar diagnóstico</button><div class="tp-support" id="tp-support"></div><div id="tp-storage-out" class="tp-output">Armazenamento: —</div></div>
+ </div>
+</section>
   </main>
 
   <!-- Modal de instrução manual imediata se o prompt automático ainda não disparou -->
@@ -943,7 +1047,7 @@
         <span class="nav-icon">💡</span>
         <span>Estratégia</span>
       </button>
-      <button class="nav-btn" data-target="view-tech">
+      <button class="nav-btn" data-target="view-work"><span class="nav-icon">🗂️</span><span>Gestão</span></button><button class="nav-btn" data-target="view-lab"><span class="nav-icon">📱</span><span>Sensores</span></button><button class="nav-btn" data-target="view-tech">
         <span class="nav-icon">⚙️</span>
         <span>Prova PWA</span>
       </button>
@@ -1077,7 +1181,7 @@
     }
 
     function updateApprovalUI() {
-      const isApproved = localStorage.getItem("tp_approved_" + currentClientKey) === "true";
+      const isApproved = localStorage.getItem("tp_approved_" + (sessionStorage.getItem("tp.session") || "anonymous") + "_" + currentClientKey) === "true";
       const badge = document.getElementById("approvalBadge");
       const btnApprove = document.getElementById("btnApprove");
 
@@ -1098,12 +1202,12 @@
 
     document.getElementById("clientSelector").addEventListener("change", (e) => renderClient(e.target.value));
     document.getElementById("btnApprove").addEventListener("click", () => {
-      localStorage.setItem("tp_approved_" + currentClientKey, "true");
+      localStorage.setItem("tp_approved_" + (sessionStorage.getItem("tp.session") || "anonymous") + "_" + currentClientKey, "true");
       updateApprovalUI();
       showToast("Aprovação salva localmente no aparelho!");
     });
     document.getElementById("btnResetApproval").addEventListener("click", () => {
-      localStorage.removeItem("tp_approved_" + currentClientKey);
+      localStorage.removeItem("tp_approved_" + (sessionStorage.getItem("tp.session") || "anonymous") + "_" + currentClientKey);
       updateApprovalUI();
       showToast("Status restaurado.");
     });
@@ -1334,5 +1438,7 @@
     renderClient("odonto");
     updateSimulator();
   </script>
+<script defer src="./workspace.js"></script>
+<script defer src="./device-lab.js"></script>
 </body>
 </html>
